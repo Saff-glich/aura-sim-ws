@@ -1,0 +1,23 @@
+# Goal: forward arc distance measured by aura_base encoder odometry.
+float32 target_distance_m
+---
+# Result returned after the robot has stopped.
+bool success
+string message
+float32 travelled_distance_m
+float32 final_heading_error_deg
+float32 locked_center_x_m
+float32 locked_center_y_m
+float32 locked_line_yaw_rad
+float32 final_cross_track_error_m
+---
+# Live progress from the approach controller.
+string state
+bool box_locked
+float32 travelled_distance_m
+float32 remaining_distance_m
+float32 heading_error_deg
+float32 steering_command
+float32 steering_angle_deg
+float32 cross_track_error_m
+float32 along_track_distance_m

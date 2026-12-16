@@ -1,0 +1,433 @@
+<?xml version="1.0" ?>
+<robot name="aura_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:arg name="camera" default="true" />
+<xacro:arg name="camera_width" default="640" />
+<xacro:arg name="camera_height" default="480" />
+<xacro:arg name="camera_rate" default="30" />
+<xacro:include filename="$(find aura_robot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find aura_robot_description)/urdf/aura_robot.trans" />
+<xacro:include filename="$(find aura_robot_description)/urdf/aura_robot.gazebo" />
+
+<!-- The CAD model faces -Y. Rotate it so +X is forward in base_footprint. -->
+<link name="base_footprint"/>
+<joint name="base_joint" type="fixed">
+  <parent link="base_footprint"/>
+  <child link="base_link"/>
+  <origin xyz="0 0 0" rpy="0 0 ${pi / 2}"/>
+</joint>
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.0026783363159365893 0.0066319547774292146 0.03279449667114589" rpy="0 0 0"/>
+    <mass value="0.44533388273253927"/>
+    <inertia ixx="0.00151" iyy="0.000874" izz="0.001571" ixy="-5.9e-05" iyz="0.0" ixz="-9e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+    <mesh filename="package://aura_robot_description/meshes/base_link_livery.dae"
+    scale="0.001 0.001 0.001"/>
+    </geometry>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.20 0.20 0.03"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="rear_drive_link_1">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.10546732555089702"/>
+    <inertia ixx="7.8e-05" iyy="0.000601" izz="0.000601" ixy="-0.0" iyz="-0.0" ixz="-4e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.00125 -0.06133 0.0041" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/rear_drive_link_1_livery.dae" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </visual>
+  <!-- Simple rear wheel collisions for Gazebo physics -->
+  <collision name="rear_left_wheel_collision">
+    <origin xyz="-0.0737 0 0" rpy="0 1.57079632679 0"/>
+    <geometry>
+      <cylinder radius="0.03375" length="0.0290"/>
+    </geometry>
+  </collision>
+
+  <collision name="rear_right_wheel_collision">
+    <origin xyz="0.0737 0 0" rpy="0 1.57079632679 0"/>
+    <geometry>
+      <cylinder radius="0.03375" length="0.0290"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_front_steering_link_1">
+  <inertial>
+    <origin xyz="-0.0033820241879378085 0.00906518155435719 -0.014330852349584734" rpy="0 0 0"/>
+    <mass value="0.006552176789152221"/>
+    <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.04875 0.07782 -0.014" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/right_front_steering_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="aura_chassis"/>
+  </visual>
+  <collision>
+    <origin xyz="0.04875 0.07782 -0.014" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/right_front_steering_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_front_steering_link_1">
+  <inertial>
+    <origin xyz="0.003446906825817872 0.009040688150865936 -0.014330831162444444" rpy="0 0 0"/>
+    <mass value="0.006552176789152221"/>
+    <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.05125 0.07782 -0.014" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/left_front_steering_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="aura_chassis"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.05125 0.07782 -0.014" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/left_front_steering_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_front_wheel_link_1">
+  <inertial>
+    <origin xyz="-0.015213644100945369 2.2850192439582973e-07 -0.0005020172006755513" rpy="0 0 0"/>
+    <mass value="0.04995644806588667"/>
+    <inertia ixx="3.9e-05" iyy="2.3e-05" izz="2.3e-05" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0574 0.07782 0.0041" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/right_front_wheel_link_1_livery.dae" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </visual>
+  <collision name="right_front_wheel_collision">
+    <origin xyz="-0.01475 0 0" rpy="0 1.57079632679 0"/>
+    <geometry>
+      <cylinder radius="0.03375" length="0.0295"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_front_wheel_link_1">
+  <inertial>
+    <origin xyz="0.015213031183004565 -0.00010880522372175294 -0.0005020172006754073" rpy="0 0 0"/>
+    <mass value="0.049956448065886935"/>
+    <inertia ixx="3.9e-05" iyy="2.3e-05" izz="2.3e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0599 0.077882 0.0041" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/left_front_wheel_link_1_livery.dae" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </visual>
+  <collision name="left_front_wheel_collision">
+    <origin xyz="0.01475 0 0" rpy="0 1.57079632679 0"/>
+    <geometry>
+      <cylinder radius="0.03375" length="0.0295"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="camera_link_1">
+  <inertial>
+    <origin xyz="-0.0049911391062424995 -0.029401433765820002 -0.00010896792293904611" rpy="0 0 0"/>
+    <mass value="0.04979111167120067"/>
+    <inertia ixx="8e-06" iyy="2.9e-05" izz="3.4e-05" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.00635 0.05782 -0.096" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/camera_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="aura_sensor_black"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.00635 0.05782 -0.096" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/camera_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="imu_link_1">
+  <inertial>
+    <origin xyz="0.014217285100258718 -0.00025769181702331445 0.004882915956955794" rpy="0 0 0"/>
+    <mass value="0.018270175608007234"/>
+    <inertia ixx="5e-06" iyy="1.2e-05" izz="1.7e-05" ixy="0.0" iyz="0.0" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.00125 -0.05418 -0.086" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/imu_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="aura_sensor_black"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.00125 -0.05418 -0.086" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/imu_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_link_1">
+  <inertial>
+    <origin xyz="5.92562396812392e-05 1.4259330350166466e-08 -0.005504786141056053" rpy="0 0 0"/>
+    <mass value="0.043656324973213916"/>
+    <inertia ixx="9e-06" iyy="9e-06" izz="1e-05" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.00125 0.01532 -0.11515" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/lidar_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="aura_sensor_black"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.00125 0.01532 -0.11515" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://aura_robot_description/meshes/lidar_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="rear_drive_joint" type="continuous">
+  <origin xyz="0.00125 0.06133 -0.0041" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="rear_drive_link_1"/>
+
+  <axis xyz="-1 0 0"/>
+
+  <limit effort="0.637" velocity="21.47"/>
+
+  <!-- Small motor/bearing resistance -->
+  <dynamics damping="0.002" friction="0.02"/>
+</joint>
+
+<joint name="right_steering_joint" type="revolute">
+  <origin xyz="-0.04875 -0.07782 0.014" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_front_steering_link_1"/>
+
+  <axis xyz="0 0 -1"/>
+
+  <limit lower="-0.7"
+         upper="0.7"
+         effort="10.0"
+         velocity="4.0"/>
+
+  <dynamics damping="0.20" friction="0.02"/>
+</joint>
+
+<joint name="left_steering_joint" type="revolute">
+
+  <origin xyz="0.05125 -0.07782 0.014"
+          rpy="0 0 0"/>
+
+  <parent link="base_link"/>
+  <child link="left_front_steering_link_1"/>
+
+  <axis xyz="0 0 -1"/>
+
+  <limit lower="-0.7"
+         upper="0.7"
+         effort="10.0"
+         velocity="4.0"/>
+
+  <dynamics damping="0.20" friction="0.02"/>
+
+</joint>
+
+<joint name="right_front_wheel_joint" type="continuous">
+  <origin xyz="-0.00865 0.0 -0.0181" rpy="0 0 0"/>
+  <parent link="right_front_steering_link_1"/>
+  <child link="right_front_wheel_link_1"/>
+
+  <axis xyz="-1.0 0.0 0.0"/>
+
+  <dynamics damping="0.002" friction="0.02"/>
+</joint>
+
+<joint name="left_front_wheel_joint" type="continuous">
+  <origin xyz="0.00865 0.0 -0.0181" rpy="0 0 0"/>
+  <parent link="left_front_steering_link_1"/>
+  <child link="left_front_wheel_link_1"/>
+
+  <!-- Perfectly parallel to right wheel axle -->
+  <axis xyz="1.0 0.0 0.0"/>
+
+  <dynamics damping="0.002" friction="0.02"/>
+</joint>
+
+<joint name="camera_joint" type="revolute">
+  <origin xyz="0.00635 -0.05782 0.096" rpy="0 0 0"/>
+
+  <parent link="base_link"/>
+  <child link="camera_link_1"/>
+
+  <axis xyz="1 0 0"/>
+
+  <limit
+    lower="-1.5708"
+    upper="1.5708"
+    effort="2.0"
+    velocity="2.0"/>
+
+  <dynamics damping="0.1" friction="0.05"/>
+</joint>
+
+<link name="camera_link"/>
+
+<joint name="camera_frame_joint" type="fixed">
+  <parent link="camera_link_1"/>
+  <child link="camera_link"/>
+  <origin xyz="0 0 0" rpy="0 0 -1.57079632679"/>
+</joint>
+
+<!-- Camera optical frame for ROS/OpenCV -->
+<link name="camera_optical_frame"/>
+
+<joint name="camera_optical_joint" type="fixed">
+  <parent link="camera_link"/>
+  <child link="camera_optical_frame"/>
+  <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679"/>
+</joint>
+
+<joint name="imu_joint" type="fixed">
+  <origin xyz="0.00125 0.05418 0.086" rpy="0 0 ${-pi / 2}"/>
+  <parent link="base_link"/>
+  <child link="imu_link_1"/>
+</joint>
+
+<joint name="lidar_joint" type="fixed">
+  <origin xyz="0.00125 -0.01532 0.11515" rpy="0 0 ${-pi / 2}"/>
+  <parent link="base_link"/>
+  <child link="lidar_link_1"/>
+</joint>
+
+<!-- ========================================================= -->
+<!-- GAZEBO CAMERA SENSOR -->
+<!-- ========================================================= -->
+
+<xacro:if value="$(arg camera)">
+<gazebo reference="camera_link_1">
+  <sensor type="camera" name="camera_sensor">
+
+    <pose>0 0 0 0 0 -1.57079632679</pose> 
+
+    <always_on>true</always_on>
+    <update_rate>$(arg camera_rate)</update_rate>
+    <visualize>false</visualize>
+
+    <camera name="camera_sensor">
+
+      <horizontal_fov>1.3962634</horizontal_fov>
+
+      <image>
+        <width>$(arg camera_width)</width>
+        <height>$(arg camera_height)</height>
+        <format>R8G8B8</format>
+      </image>
+
+      <clip>
+        <near>0.05</near>
+        <far>20.0</far>
+      </clip>
+
+    </camera>
+
+    <plugin name="camera_controller"
+            filename="libgazebo_ros_camera.so">
+
+      <camera_name>camera_sensor</camera_name>
+
+      <frame_name>camera_optical_frame</frame_name>
+
+    </plugin>
+
+  </sensor>
+</gazebo>
+</xacro:if>
+
+<gazebo reference="lidar_link_1">
+  <sensor type="ray" name="lidar_sensor">
+    <always_on>true</always_on>
+    <update_rate>10</update_rate>
+    <ray>
+      <scan>
+        <horizontal>
+          <samples>360</samples>
+          <min_angle>${-pi}</min_angle>
+          <max_angle>${pi}</max_angle>
+        </horizontal>
+      </scan>
+      <range>
+        <min>0.12</min>
+        <max>10.0</max>
+        <resolution>0.015</resolution>
+      </range>
+    </ray>
+    <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+      <ros>
+        <remapping>~/out:=/scan</remapping>
+      </ros>
+      <output_type>sensor_msgs/LaserScan</output_type>
+      <frame_name>lidar_link_1</frame_name>
+    </plugin>
+  </sensor>
+</gazebo>
+
+<xacro:macro name="imu_noise" params="stddev">
+  <noise type="gaussian">
+    <mean>0</mean>
+    <stddev>${stddev}</stddev>
+  </noise>
+</xacro:macro>
+
+<gazebo reference="imu_link_1">
+  <sensor type="imu" name="imu_sensor">
+    <always_on>true</always_on>
+    <update_rate>100</update_rate>
+    <imu>
+      <angular_velocity>
+        <x><xacro:imu_noise stddev="0.0002"/></x>
+        <y><xacro:imu_noise stddev="0.0002"/></y>
+        <z><xacro:imu_noise stddev="0.0002"/></z>
+      </angular_velocity>
+      <linear_acceleration>
+        <x><xacro:imu_noise stddev="0.017"/></x>
+        <y><xacro:imu_noise stddev="0.017"/></y>
+        <z><xacro:imu_noise stddev="0.017"/></z>
+      </linear_acceleration>
+    </imu>
+    <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+      <ros>
+        <remapping>~/out:=/imu</remapping>
+      </ros>
+      <frame_name>imu_link_1</frame_name>
+      <initial_orientation_as_reference>false</initial_orientation_as_reference>
+    </plugin>
+  </sensor>
+</gazebo>
+
+</robot>

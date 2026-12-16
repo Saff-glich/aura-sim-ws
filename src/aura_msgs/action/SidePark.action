@@ -1,0 +1,17 @@
+# Manual forward distance before the reverse side-parking sequence.
+float32 approach_distance_m
+# False runs only the tested approach stage; true continues through parking.
+bool run_reverse_parking
+---
+bool success
+string message
+string final_stage
+float32 final_center_error_m
+float32 final_heading_error_deg
+---
+string stage
+float32 stage_distance_m
+float32 box_center_error_m
+float32 heading_error_deg
+float32 boundary_penetration_m
+float32 steering_command

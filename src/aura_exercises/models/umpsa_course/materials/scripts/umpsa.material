@@ -1,0 +1,62 @@
+material UMPSA/Road
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture course.png
+        filtering anisotropic
+        max_anisotropy 8
+      }
+    }
+  }
+}
+
+material UMPSA/Entrance
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture entrance.png
+      }
+    }
+  }
+}
+
+material UMPSA/Parking
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture parking.png
+      }
+    }
+  }
+}
+
+material UMPSA/Campus
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture campus.png
+      }
+    }
+  }
+}

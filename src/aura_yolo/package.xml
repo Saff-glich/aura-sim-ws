@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>aura_yolo</name>
+  <version>0.1.0</version>
+  <description>AURA signboard detection on CPU for simulation</description>
+  <maintainer email="auraumpbot@todo.todo">auraumpbot</maintainer>
+  <license>See the bundled model metadata for the weights license</license>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>aura_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-pip</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

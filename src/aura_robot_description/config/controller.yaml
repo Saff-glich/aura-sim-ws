@@ -1,0 +1,38 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    front_steering_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    rear_wheel_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    camera_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+
+front_steering_position_controller:
+  ros__parameters:
+    joints:
+      - right_steering_joint
+      - left_steering_joint
+    interface_name: position
+
+
+rear_wheel_velocity_controller:
+  ros__parameters:
+    joints:
+      - rear_drive_joint
+    interface_name: velocity
+
+
+camera_position_controller:
+  ros__parameters:
+    joints:
+      - camera_joint
+    interface_name: position

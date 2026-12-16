@@ -1,0 +1,8 @@
+yolo_detector_node:
+  ros__parameters:
+    camera_topic: /camera_sensor/image_raw
+    detections_topic: /perception/detections
+    debug_image_topic: /perception/yolo_debug_image/compressed
+    conf_threshold: 0.45
+    iou_threshold: 0.45
+    max_fps: 5.0

@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<robot name="aura_robot" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<material name="aura_chassis">
+  <color rgba="0.188 0.204 0.231 1"/>
+</material>
+
+<material name="aura_sensor_black">
+  <color rgba="0.094 0.094 0.094 1"/>
+</material>
+
+</robot>

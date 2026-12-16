@@ -1,0 +1,10 @@
+string class_name
+int32 class_id
+float32 confidence
+int32 track_id
+float32 bbox_x
+float32 bbox_y
+float32 bbox_width
+float32 bbox_height
+float32 distance
+bool distance_valid

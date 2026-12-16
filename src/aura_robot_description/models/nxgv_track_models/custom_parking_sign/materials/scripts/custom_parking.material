@@ -1,0 +1,17 @@
+material custom_parking_mat
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture reverse.png
+        filtering anisotropic
+        max_anisotropy 16
+      }
+    }
+  }
+}

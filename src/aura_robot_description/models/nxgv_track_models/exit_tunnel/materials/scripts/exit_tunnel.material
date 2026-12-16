@@ -1,0 +1,17 @@
+material exit_tunnel_mat
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture exit_tunnel.png
+        filtering anisotropic
+        max_anisotropy 16
+      }
+    }
+  }
+}

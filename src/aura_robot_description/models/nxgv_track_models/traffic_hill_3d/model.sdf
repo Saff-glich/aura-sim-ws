@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="traffic_hill_3d">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <!-- URI dibetulkan dan nama fail tepat -->
+            <uri>model://traffic_hill_3d/meshes/bukit_nxgv.stl</uri>
+            <scale>0.0017 0.0015 0.0015</scale>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://traffic_hill_3d/meshes/bukit_nxgv.stl</uri>
+            <scale>0.0017 0.0015 0.0015</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/DarkGrey</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

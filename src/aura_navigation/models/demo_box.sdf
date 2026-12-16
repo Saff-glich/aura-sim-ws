@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <model name="demo_box">
+    <static>true</static>
+    <link name="body">
+      <collision name="obstacle_collision">
+        <geometry><box><size>0.38 0.42 0.50</size></box></geometry>
+      </collision>
+      <visual name="obstacle_visual">
+        <geometry><box><size>0.38 0.42 0.50</size></box></geometry>
+        <material><ambient>0.83 0.30 0.12 1</ambient><diffuse>0.83 0.30 0.12 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

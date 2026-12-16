@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>AURA Simulation Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/roslib.min.js"></script>
+</head>
+<body>
+  <div class="deck">
+
+    <header class="deck-header">
+      <div class="brand">
+        <span class="brand-mark">AURA BOT</span>
+        <span class="brand-sub">Simulation Dashboard</span>
+      </div>
+      <div class="header-readouts">
+        <div id="connection-status" class="pill pill-off">Link offline</div>
+      </div>
+    </header>
+
+    <main class="deck-main">
+
+      <section class="camera-bay">
+        <div class="bay-label">
+          <span id="camera-label">Kamera AURA</span>
+          <div class="chip-row" aria-label="Paparan kamera">
+            <button class="chip is-active" id="camera-raw" aria-pressed="true">Kamera</button>
+            <button class="chip" id="camera-yolo" aria-pressed="false" disabled>YOLO</button>
+          </div>
+        </div>
+        <div class="camera-frame">
+          <img id="camera-stream" alt="Imej kamera AURA" />
+        </div>
+        <p class="mode-hint" id="yolo-status" role="status">Menunggu node YOLO</p>
+      </section>
+
+      <aside class="control-rail">
+
+        <!-- PANEL TOGGLE CHIPS -->
+        <div class="rail-block">
+          <div class="block-label">Panels</div>
+          <div class="chip-row">
+            <button class="chip is-active" data-target="panel-lidar">Lidar</button>
+            <button class="chip is-active" data-target="joystick-block">Controller</button>
+          </div>
+        </div>
+
+        <!-- TOUCH JOYSTICK / CONTROLLER -->
+        <div class="rail-block toggle-panel joystick-block" id="joystick-block">
+          <div class="block-label">Screen Virtual Pad</div>
+          <div id="custom-joystick-base"><div id="custom-joystick-stick"></div></div>
+          <p class="mode-hint">Seret untuk pandu. Lepaskan untuk berhenti.</p>
+        </div>
+
+        <!-- DRIVE SETTINGS (speed cap & steering smoothness) -->
+        <div class="rail-block">
+          <div class="block-label">Drive Settings</div>
+
+          <div class="cal-row">
+            <div class="cal-row-text">
+              <span class="cal-row-title">Max speed</span>
+              <span class="cal-row-sub">Laraskan &minus;/&plus; dulu, tekan Set untuk apply</span>
+            </div>
+            <div class="cal-stepper">
+              <button class="btn-action btn-stepper" id="btn-speed-down">&minus;</button>
+              <span class="cal-stepper-value" id="val-max-speed">0.24</span>
+              <button class="btn-action btn-stepper" id="btn-speed-up">&plus;</button>
+              <button class="btn-action btn-set" id="btn-speed-set">Set</button>
+            </div>
+          </div>
+
+          <div class="cal-row">
+            <div class="cal-row-text">
+              <span class="cal-row-title">Steering smoothness</span>
+              <span class="cal-row-sub">Rendah = gradual, Tinggi = laju respon</span>
+            </div>
+            <div class="cal-stepper">
+              <button class="btn-action btn-stepper" id="btn-smooth-down">&minus;</button>
+              <span class="cal-stepper-value" id="val-smoothness">0.9</span>
+              <button class="btn-action btn-stepper" id="btn-smooth-up">&plus;</button>
+              <button class="btn-action btn-set" id="btn-smooth-set">Set</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TELEMETRY (wajib, sentiasa aktif) -->
+        <div class="rail-block" id="panel-telemetry">
+          <div class="block-label">Telemetry Feed</div>
+          <div class="readout-grid">
+            <div class="readout">
+              <span class="readout-label">Drive Speed</span>
+              <span class="readout-value" id="val-lin-x">0.00<small> m/s</small></span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Yaw Rate</span>
+              <span class="readout-value" id="val-ang-z">0.00<small> rad/s</small></span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Roll</span>
+              <span class="readout-value" id="val-imu-roll">0.0°</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Pitch</span>
+              <span class="readout-value" id="val-imu-pitch">0.0°</span>
+            </div>
+            <div class="readout readout-wide">
+              <span class="readout-label">Heading (Yaw)</span>
+              <span class="readout-value" id="val-imu-yaw">0.0°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIDAR SCAN -->
+        <div class="rail-block toggle-panel" id="panel-lidar">
+          <div class="block-label">LiDAR Scan <span id="scan-status"></span></div>
+          <canvas id="lidar-canvas" width="180" height="180"></canvas>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

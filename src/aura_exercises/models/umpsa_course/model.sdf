@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <model name="umpsa_course">
+    <static>true</static>
+    <link name="road">
+      <collision name="ground">
+        <geometry><plane><normal>0 0 1</normal><size>12 12</size></plane></geometry>
+      </collision>
+      <visual name="road_markings">
+        <cast_shadows>false</cast_shadows>
+        <geometry><plane><normal>0 0 1</normal><size>12 12</size></plane></geometry>
+        <material>
+          <script>
+            <uri>model://umpsa_course/materials/scripts</uri>
+            <uri>model://umpsa_course/materials/textures</uri>
+            <name>UMPSA/Road</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <link name="central_island">
+      <pose>0 0 0.10 0 0 0</pose>
+      <collision name="kerb_collision"><geometry><cylinder><radius>0.95</radius><length>0.20</length></cylinder></geometry></collision>
+      <visual name="kerb">
+        <geometry><cylinder><radius>0.95</radius><length>0.20</length></cylinder></geometry>
+        <material><ambient>0.77 0.78 0.71 1</ambient><diffuse>0.77 0.78 0.71 1</diffuse></material>
+      </visual>
+      <visual name="garden">
+        <pose>0 0 0.105 0 0 0</pose>
+        <geometry><cylinder><radius>0.87</radius><length>0.025</length></cylinder></geometry>
+        <material><ambient>0.23 0.41 0.27 1</ambient><diffuse>0.23 0.41 0.27 1</diffuse></material>
+      </visual>
+      <visual name="trunk">
+        <pose>0 0 0.36 0 0 0</pose>
+        <geometry><cylinder><radius>0.07</radius><length>0.52</length></cylinder></geometry>
+        <material><ambient>0.36 0.26 0.18 1</ambient><diffuse>0.36 0.26 0.18 1</diffuse></material>
+      </visual>
+      <visual name="leaves">
+        <pose>0 0 0.72 0 0 0</pose>
+        <geometry><sphere><radius>0.31</radius></sphere></geometry>
+        <material><ambient>0.18 0.39 0.23 1</ambient><diffuse>0.18 0.39 0.23 1</diffuse></material>
+      </visual>
+    </link>
+
+    <link name="splitter_island">
+      <pose>-0.81 -2.02 0.08 0 0 0</pose>
+      <collision name="divider_collision"><geometry><box><size>0.21 0.90 0.16</size></box></geometry></collision>
+      <visual name="divider">
+        <geometry><box><size>0.21 0.90 0.16</size></box></geometry>
+        <material><ambient>0.82 0.74 0.38 1</ambient><diffuse>0.82 0.74 0.38 1</diffuse></material>
+      </visual>
+    </link>
+
+    <link name="guard_post">
+      <pose>-0.14 -2.70 0.23 0 0 0</pose>
+      <collision name="walls_collision"><geometry><box><size>0.69 0.59 0.46</size></box></geometry></collision>
+      <visual name="walls">
+        <geometry><box><size>0.69 0.59 0.46</size></box></geometry>
+        <material><ambient>0.73 0.76 0.71 1</ambient><diffuse>0.73 0.76 0.71 1</diffuse></material>
+      </visual>
+      <visual name="roof">
+        <pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.88 0.77 0.09</size></box></geometry>
+        <material><ambient>0.12 0.28 0.39 1</ambient><diffuse>0.12 0.28 0.39 1</diffuse></material>
+      </visual>
+      <visual name="window">
+        <pose>0 -0.297 0.09 0 0 0</pose>
+        <geometry><box><size>0.47 0.01 0.16</size></box></geometry>
+        <material><ambient>0.19 0.39 0.53 1</ambient><diffuse>0.19 0.39 0.53 1</diffuse></material>
+      </visual>
+      <visual name="entrance_board">
+        <pose>0 -0.393 0.25 1.57079632679 0 0</pose>
+        <geometry><plane><normal>0 0 1</normal><size>0.82 0.21</size></plane></geometry>
+        <material>
+          <script>
+            <uri>model://umpsa_course/materials/scripts</uri>
+            <uri>model://umpsa_course/materials/textures</uri>
+            <name>UMPSA/Entrance</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <link name="parking_sign">
+      <pose>-2.23 3.57 0 0 0 0</pose>
+      <visual name="post">
+        <pose>0 0 0.24 0 0 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.48</length></cylinder></geometry>
+        <material><ambient>0.32 0.39 0.41 1</ambient><diffuse>0.32 0.39 0.41 1</diffuse></material>
+      </visual>
+      <visual name="sign">
+        <pose>0 -0.03 0.50 1.57079632679 0 0</pose>
+        <geometry><plane><normal>0 0 1</normal><size>0.53 0.265</size></plane></geometry>
+        <material>
+          <script>
+            <uri>model://umpsa_course/materials/scripts</uri>
+            <uri>model://umpsa_course/materials/textures</uri>
+            <name>UMPSA/Parking</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <link name="campus_sign">
+      <pose>3.50 2.22 0 0 0 -1.57079632679</pose>
+      <visual name="post">
+        <pose>0 0 0.24 0 0 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.48</length></cylinder></geometry>
+        <material><ambient>0.32 0.39 0.41 1</ambient><diffuse>0.32 0.39 0.41 1</diffuse></material>
+      </visual>
+      <visual name="sign">
+        <pose>0 -0.03 0.50 1.57079632679 0 0</pose>
+        <geometry><plane><normal>0 0 1</normal><size>0.53 0.265</size></plane></geometry>
+        <material>
+          <script>
+            <uri>model://umpsa_course/materials/scripts</uri>
+            <uri>model://umpsa_course/materials/textures</uri>
+            <name>UMPSA/Campus</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <link name="streetlamp">
+      <pose>-2.36 -1.60 0 0 0 0</pose>
+      <visual name="pole">
+        <pose>0 0 0.52 0 0 0</pose>
+        <geometry><cylinder><radius>0.027</radius><length>1.04</length></cylinder></geometry>
+        <material><ambient>0.34 0.40 0.42 1</ambient><diffuse>0.34 0.40 0.42 1</diffuse></material>
+      </visual>
+      <visual name="lamp_head">
+        <pose>0.09 0 1.03 0 0 0</pose>
+        <geometry><box><size>0.24 0.08 0.055</size></box></geometry>
+        <material><ambient>0.85 0.85 0.74 1</ambient><diffuse>0.85 0.85 0.74 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

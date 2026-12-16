@@ -1,0 +1,10 @@
+obstacle_avoidance:
+  ros__parameters:
+    cruise_speed: 0.20   #Kelajuan apabila laluan depan lapang
+    turn_speed: 0.15     #Kelajuan semasa membelok
+    stop_distance: 0.24  #Ambang berhenti jika objek terlalu dekat di depan
+    turn_distance: 0.62  #Jarak untuk mula memilih arah belokan
+    clear_distance: 0.82 #Ambang untuk tamatkan belokan
+    side_clearance: 0.40 #Ruang minimum di sektor sebelah yang dipilih
+    turn_curvature: 2.5  #Kelengkungan belokan. Nilai ini menghasilkan jejari arahan kira-kira 0.40 m di gandar belakang.
+    scan_timeout: 0.45   #Tempoh menunggu maksimum sejak scan terakhir diterima
